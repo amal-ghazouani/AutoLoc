@@ -2,11 +2,15 @@
 package esprit.tn.projetsi.RestController;
 
 import esprit.tn.projetsi.domain.Vehicule;
+import esprit.tn.projetsi.domain.CategorieVehicule;
+import esprit.tn.projetsi.domain.StatutVehicule;
 import esprit.tn.projetsi.services.IVehicule;
+
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +29,32 @@ public class VehiculeController {
     public Vehicule addVehicule(@Valid @RequestBody Vehicule vehicule) {
         return iVehicule.addVehicule(vehicule);
     }
-    // 2. DESAFFECTER UN VEHICULE DE SON AGENCE
+
+    // SCENARIO 1 : RECHERCHER LES VEHICULES PAR MARQUE
+    @GetMapping("/rechercherParMarque/{marque}")
+    public List<Vehicule> rechercherParMarque(
+            @PathVariable String marque) {
+
+        return iVehicule.rechercherVehiculesParMarque(marque);
+    }
+
+    // SCENARIO 2 : RECHERCHER LES VEHICULES PAR CATEGORIE
+    @GetMapping("/rechercherParCategorie/{categorie}")
+    public List<Vehicule> rechercherParCategorie(
+            @PathVariable CategorieVehicule categorie) {
+
+        return iVehicule.rechercherVehiculesParCategorie(categorie);
+    }
+
+    // SCENARIO 3 : RECHERCHER LES VEHICULES PAR STATUT
+    @GetMapping("/rechercherParStatut/{statut}")
+    public List<Vehicule> rechercherParStatut(
+            @PathVariable StatutVehicule statut) {
+
+        return iVehicule.rechercherVehiculesParStatut(statut);
+    }
+
+    // DESAFFECTER UN VEHICULE DE SON AGENCE
     @PutMapping("/desaffecterVehicule/{idVehicule}")
     public ResponseEntity<Void> desaffecterVehicule(
             @PathVariable Long idVehicule) {
@@ -43,7 +72,9 @@ public class VehiculeController {
 
     // READ BY ID
     @GetMapping("/GetVehicule/{id}")
-    public ResponseEntity<Vehicule> getVehicule(@PathVariable Long id) {
+    public ResponseEntity<Vehicule> getVehicule(
+            @PathVariable Long id) {
+
         return iVehicule.retrieveVehicule(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -61,7 +92,7 @@ public class VehiculeController {
         iVehicule.removeVehicule(id);
     }
 
-    // 1. AFFECTER UN VEHICULE A UNE AGENCE
+    // AFFECTER UN VEHICULE A UNE AGENCE
     @PutMapping("/affecterVehicule/{idVehicule}/{idAgence}")
     public Vehicule affecterVehicule(
             @PathVariable Long idVehicule,
@@ -70,7 +101,7 @@ public class VehiculeController {
         return iVehicule.affecterVehicule(idVehicule, idAgence);
     }
 
-    // 2. AFFECTER UN EQUIPEMENT A UN VEHICULE
+    // AFFECTER UN EQUIPEMENT A UN VEHICULE
     @PutMapping("/affecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule affecterEquipement(
             @PathVariable Long idVehicule,
@@ -79,7 +110,7 @@ public class VehiculeController {
         return iVehicule.affecterEquipement(idVehicule, idEquipement);
     }
 
-    // 3. DESAFFECTER UN EQUIPEMENT D'UN VEHICULE
+    // DESAFFECTER UN EQUIPEMENT D'UN VEHICULE
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(
             @PathVariable Long idVehicule,

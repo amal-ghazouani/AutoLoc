@@ -2,6 +2,8 @@
 package esprit.tn.projetsi.services;
 
 import esprit.tn.projetsi.domain.Vehicule;
+import esprit.tn.projetsi.domain.CategorieVehicule;
+import esprit.tn.projetsi.domain.StatutVehicule;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +18,15 @@ public interface IVehicule {
 
     Optional<Vehicule> retrieveVehicule(Long idVehicule);
 
+    // SCENARIO 1 : RECHERCHE PAR MARQUE
+    List<Vehicule> rechercherVehiculesParMarque(String marque);
+
+    // SCENARIO 2 : RECHERCHE PAR CATEGORIE
+    List<Vehicule> rechercherVehiculesParCategorie(CategorieVehicule categorie);
+
+    // SCENARIO 3 : RECHERCHE PAR STATUT
+    List<Vehicule> rechercherVehiculesParStatut(StatutVehicule statut);
+
     // UPDATE
     Vehicule updateVehicule(Vehicule vehicule);
 
@@ -23,16 +34,11 @@ public interface IVehicule {
     void removeVehicule(Long idVehicule);
 
     // AFFECTATION ET DESAFFECTATION
-
-    // Affecter un véhicule à une agence
     Vehicule affecterVehicule(Long idVehicule, Long idAgence);
 
-    // Désaffecter un véhicule de son agence
     void desaffecterVehicule(Long idVehicule);
 
-    // Affecter un équipement à un véhicule
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
 
-    // Désaffecter un équipement d'un véhicule
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 }
